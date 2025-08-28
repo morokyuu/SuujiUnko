@@ -2,9 +2,11 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-kazu = 78
+kazu = 98
 
-k10 = kazu // 10
+k1000 = kazu // 1000 % 10
+k100 = kazu // 100 % 10
+k10 = kazu // 10 % 10
 k1 = kazu % 10
 
 def circular(kazu, r=50, center=(0,0)):

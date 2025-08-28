@@ -31,6 +31,14 @@ def circular(kazu, r=50, center=(0,0)):
     pos = [(int(p), int(q)) for p, q in zip(list(x), list(y))]
     return pos,x,y
 
+def blit_scale_image(screen, image, pos, ratio):
+    base_size = image.get_size()
+    scaled_size = (base_size[0]*ratio, base_size[1]*ratio)
+    scaled = pygame.transform.scale(image, scaled_size)
+    image_rect = scaled.get_rect(center=(pos[0],pos[1]))
+    screen.blit(scaled, image_rect)
+
+
 class Unko:
     def __init__(self, screen):
         self.screen = screen
@@ -56,18 +64,23 @@ class Unko:
             self.kazu = max(self.kazu, 0)
 
     def draw(self):
-        k10 = self.kazu // 10
+        k1000 = self.kazu // 1000 % 10
+        k100 = self.kazu // 100 % 10
+        k10 = self.kazu // 10 % 10
         k1 = self.kazu % 10
 
-        if k1:
-            pos1, x1, y1 = circular(k1,80,(WIDTH//2,HEIGHT//2))
-            for x,y in pos1:
-                image_rect = self.image.get_rect(center=(x,y))
-                self.screen.blit(self.image,image_rect)
+        if k100:
+            pos100, x, y = circular(k100,150,(WIDTH//2,HEIGHT//2))
+            for x,y in pos100:
+                blit_scale_image(self.screen, self.image, (x, y), 1.3)
         if k10:
-            scaled = pygame.transform.scale(self.image, (128,128))
-            image_rect = scaled.get_rect(center=(30,30))
-            self.screen.blit(scaled, image_rect)
+            pos10, x, y = circular(k10,100,(WIDTH//2,HEIGHT//2))
+            for x,y in pos10:
+                blit_scale_image(self.screen, self.image, (x, y), 0.9)
+        if k1:
+            pos1, x1, y1 = circular(k1,50,(WIDTH//2,HEIGHT//2))
+            for x,y in pos1:
+                blit_scale_image(self.screen, self.image, (x, y), 0.5)
 
 
 class Game:
