@@ -23,10 +23,19 @@ class SuujiDisp:
         self.fnt_spd.draw_center(f"{kazu}",meter_pos)
         self.fnt_yomi.draw_center("うんこ の かず",(meter_pos[0],meter_pos[1]+85))
 
+
+def circular(kazu, r=50, center=(0,0)):
+    th = np.linspace(0, np.pi * 2, kazu + 1)
+    x = r * np.cos(th) + center[0]
+    y = r * np.sin(th) + center[1]
+    pos = [(int(p), int(q)) for p, q in zip(list(x), list(y))]
+    return pos,x,y
+
 class Unko:
     def __init__(self, screen):
         self.screen = screen
         self.image = pygame.image.load("unko.png").convert_alpha()
+        self.image_size = self.image.get_size()
         self.kazu = 0
         self.DELAY = 3
         self.delay = 0
@@ -51,13 +60,9 @@ class Unko:
         k1 = self.kazu % 10
 
         if k1:
-            r = 100
-            th = np.linspace(0, np.pi*2, k1+1)
-            x = r * np.cos(th)
-            y = r * np.sin(th)
-            self.pos = [(int(p),int(q)) for p,q in zip(list(x),list(y))]
-            for x,y in self.pos:
-                image_rect = self.image.get_rect(center=(x+300,y+100))
+            pos1, x1, y1 = circular(k1,80,(WIDTH//2,HEIGHT//2))
+            for x,y in pos1:
+                image_rect = self.image.get_rect(center=(x,y))
                 self.screen.blit(self.image,image_rect)
         if k10:
             scaled = pygame.transform.scale(self.image, (128,128))
