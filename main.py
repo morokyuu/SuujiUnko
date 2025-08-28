@@ -26,9 +26,9 @@ class SuujiDisp:
 class Unko:
     def __init__(self, screen):
         self.screen = screen
-        self.image = pygame.image.load("unko.png")
+        self.image = pygame.image.load("unko.png").convert_alpha()
         self.kazu = 0
-        self.DELAY = 10
+        self.DELAY = 3
         self.delay = 0
 
     def put(self):
@@ -47,22 +47,29 @@ class Unko:
             self.kazu = max(self.kazu, 0)
 
     def draw(self):
-        r = 100
-        th = np.linspace(0, np.pi*2, self.kazu+1)
-        x = r * np.cos(th)
-        y = r * np.sin(th)
-        self.pos = [(int(p),int(q)) for p,q in zip(list(x),list(y))]
+        k10 = self.kazu // 10
+        k1 = self.kazu % 10
 
-        for x,y in self.pos:
-            image_rect = self.image.get_rect(center=(x+300,y+100))
-            self.screen.blit(self.image,image_rect)
+        if k1:
+            r = 100
+            th = np.linspace(0, np.pi*2, k1+1)
+            x = r * np.cos(th)
+            y = r * np.sin(th)
+            self.pos = [(int(p),int(q)) for p,q in zip(list(x),list(y))]
+            for x,y in self.pos:
+                image_rect = self.image.get_rect(center=(x+300,y+100))
+                self.screen.blit(self.image,image_rect)
+        if k10:
+            scaled = pygame.transform.scale(self.image, (128,128))
+            image_rect = scaled.get_rect(center=(30,30))
+            self.screen.blit(scaled, image_rect)
 
 
 class Game:
     def __init__(self):
         pygame.init()
         pygame.mixer.init()
-        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT),pygame.SRCALPHA)
         pygame.display.set_caption("うんこ かぞえ")
         self.clock = pygame.time.Clock()
 
@@ -115,7 +122,7 @@ class Game:
         #self.landscp.draw()
 
         ## kazu meter
-        self.suuji_disp.draw(self.kazu)
+        self.suuji_disp.draw(self.unko.kazu)
 
         pygame.display.flip()
 
