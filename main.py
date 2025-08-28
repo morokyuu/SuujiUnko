@@ -25,7 +25,7 @@ class SuujiDisp:
 
 
 def circular(kazu, r=50, center=(0,0)):
-    th = np.linspace(0, np.pi * 2, kazu + 1)
+    th = np.linspace(0, np.pi * 2, kazu+1)[:-1]
     x = r * np.cos(th) + center[0]
     y = r * np.sin(th) + center[1]
     pos = [(int(p), int(q)) for p, q in zip(list(x), list(y))]
@@ -45,7 +45,7 @@ class Unko:
         self.image = pygame.image.load("unko.png").convert_alpha()
         self.image_size = self.image.get_size()
         self.kazu = 0
-        self.DELAY = 3
+        self.DELAY = 1
         self.delay = 0
 
     def put(self):
@@ -63,24 +63,20 @@ class Unko:
             self.kazu -= 1
             self.kazu = max(self.kazu, 0)
 
-    def draw(self):
-        k1000 = self.kazu // 1000 % 10
-        k100 = self.kazu // 100 % 10
-        k10 = self.kazu // 10 % 10
-        k1 = self.kazu % 10
+#    >> > kazu = 223040
+#    >> > ketabun = [kazu // 10 ** d % 10 for d in range(10)]
+#    >> > ketabun
+#    [0, 4, 0, 3, 2, 2, 0, 0, 0, 0]
 
-        if k100:
-            pos100, x, y = circular(k100,150,(WIDTH//2,HEIGHT//2))
-            for x,y in pos100:
-                blit_scale_image(self.screen, self.image, (x, y), 1.3)
-        if k10:
-            pos10, x, y = circular(k10,100,(WIDTH//2,HEIGHT//2))
-            for x,y in pos10:
-                blit_scale_image(self.screen, self.image, (x, y), 0.9)
-        if k1:
-            pos1, x1, y1 = circular(k1,50,(WIDTH//2,HEIGHT//2))
-            for x,y in pos1:
-                blit_scale_image(self.screen, self.image, (x, y), 0.5)
+    def draw(self):
+        MAXKETA = 10
+        ketabun = [self.kazu // 10**d % 10 for d in range(MAXKETA)]
+        #print(ketabun)
+
+        for i,d in enumerate(ketabun):
+            pos, x, y = circular(d,70+50*i,(WIDTH//2,HEIGHT//2))
+            for x,y in pos:
+                blit_scale_image(self.screen, self.image, (x, y), 0.5+0.4*i)
 
 
 class Game:

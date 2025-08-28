@@ -10,7 +10,7 @@ k10 = kazu // 10 % 10
 k1 = kazu % 10
 
 def circular(kazu, r=50, center=(0,0)):
-    th = np.linspace(0, np.pi * 2, kazu + 1)
+    th = np.linspace(0, np.pi * 2, kazu)
     x = r * np.cos(th) + center[0]
     y = r * np.sin(th) + center[1]
     pos = [(int(p), int(q)) for p, q in zip(list(x), list(y))]
